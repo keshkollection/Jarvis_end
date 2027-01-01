@@ -5,7 +5,7 @@ import { buildSystemPrompt } from './prompt.mjs';
 
 const PORT = Number(process.env.PORT || 8080);
 const API_KEY = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY;
 const ELEVENLABS_VOICE_ID = process.env.ELEVENLABS_VOICE_ID;
 const CHAT_RATE_LIMIT = Math.max(1, Number(process.env.CHAT_RATE_LIMIT || 20));
