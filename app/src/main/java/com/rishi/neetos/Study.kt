@@ -362,9 +362,10 @@ fun StudyScreen() {
         Page {
             item { ScreenHeading("Study", "Complete chapter catalogue · ${catalog.size} chapters · ${bank.size} offline questions") }
             item { Tile("Mixed NEET Practice", "30 random questions · +4 / −1 · from the available offline bank") { quiz = bank.shuffled().take(minOf(30, bank.size)) } }
-            item { Tile("Books & Notes", "Open all chapter notes, examples and revision tools") { books = true } }item { Tile("Diagrams & Explanation", "Labelled NEET diagrams · Hinglish concepts") { diagrams = true } }
+            item { Tile("Books & Notes", "Open all chapter notes, examples and revision tools") { books = true } }
             item { Tile("Diagrams & Explanation", "Labelled NEET diagrams · Hinglish concepts") { diagrams = true } }
-            items(listOf("Biology", "Physics", "Chemistry")) { name ->
+
+        items(listOf("Biology", "Physics", "Chemistry")) { name ->
                 val chapters = catalog.filter { it.subject.equals(name, true) }
                 Tile(name, "${chapters.count { done["$name/${it.title}"] }} / ${chapters.size} chapters completed · ${chapters.size} chapters in library") { subject = name }
             }
