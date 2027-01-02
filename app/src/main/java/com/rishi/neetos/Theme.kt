@@ -170,7 +170,10 @@ internal fun Modifier.pressBounce(pressedScale: Float = 0.96f): Modifier = compo
     var pressed by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(
         targetValue = if (pressed) pressedScale else 1f,
-        animationSpec = spring(stiffness = Spring.StiffnessMediumLow, dampingRatio = Spring.DampingRatioMediumBouncy),
+        animationSpec = spring(
+            stiffness = Spring.StiffnessMediumLow,
+            dampingRatio = Spring.DampingRatioMediumBouncy
+        ),
         label = "pressScale"
     )
     this
@@ -200,8 +203,9 @@ internal fun TargetBullseye(modifier: Modifier = Modifier, tint: Color = AppInk)
         // Arrow shaft pointing to bullseye center from top-right
         val tail = Offset(w * 0.84f, h * 0.16f)
         drawLine(color = tint, start = center, end = tail, strokeWidth = w * 0.075f, cap = StrokeCap.Round)
-        // Feather fletchings
-                drawLine(color = tint, start = Offset(w * 0.72f, h * 0.28f), end = Offset(w * 0.72f, h * 0.12f), strokeWidth = w * 0.065f)
-        drawLine(color = tint, start = Offset(w * 0.72f, h * 0.28f), end = Offset(w * 0.88f, h * 0.28f), strokeWidth = w * 0.065f)
-        
 
+        // Feather fletchings
+        drawLine(color = tint, start = Offset(w * 0.72f, h * 0.28f), end = Offset(w * 0.88f, h * 0.28f), strokeWidth = w * 0.075f, cap = StrokeCap.Round)
+        drawLine(color = tint, start = Offset(w * 0.72f, h * 0.28f), end = Offset(w * 0.72f, h * 0.12f), strokeWidth = w * 0.075f, cap = StrokeCap.Round)
+    }
+}
