@@ -201,7 +201,4 @@ internal fun TargetBullseye(modifier: Modifier = Modifier, tint: Color = AppInk)
         val tail = Offset(w * 0.84f, h * 0.16f)
         drawLine(color = tint, start = center, end = tail, strokeWidth = w * 0.075f, cap = StrokeCap.Round)
         // Feather fletchings
-        drawLine(color = tint, start = Offset(w * 0.72f, h * 0.28f), end = Offset(w * 0.72f, h * 0.12f), strokeWidth = w * 0.065f, cap = StrokeCap.Round)
-        drawLine(color = tint, start = Offset(w * 0.72f, h * 0.28f), end = Offset(w * 0.88f, h * 0.28f), strokeWidth = w * 0.065f, cap = StrokeCap.Round)
-    }
-}
+        drawLine(color = tint, start = Offset(w * 0.72f, h * 0.28f), end = Offset(w * 0.72f, h * 0.12f), strokeWidth = w * 0.065f, cap = Stro
